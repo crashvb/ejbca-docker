@@ -2,17 +2,18 @@
 
 set -e -o pipefail
 
+# Bug Fix: https://jira.primekey.se/browse/COMMUNITY-126
+export EP_PWGEN_LENGTH=54
+
+# Bug Fix: Password must be loaded every run.
+# Generate passwords ...
+for i in admin database keystore truststore ; do
+	generate_password "ejbca_${i}"
+done
+
 # Configure: ejbca
 if [[ ! -e "${EP_RUN}" ]] ; then
 	log "Configuring $(basename "${0}") for first run ..."
-
-	# Bug Fix: https://jira.primekey.se/browse/COMMUNITY-126
-	export EP_PWGEN_LENGTH=54
-
-	# Generate passwords ...
-	for i in admin database keystore truststore ; do
-		generate_password "ejbca_${i}"
-	done
 
 	# Volume initialization
 	log "Initializing data volume ..."

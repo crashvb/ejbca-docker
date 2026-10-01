@@ -1,4 +1,4 @@
-#!/usr/bin/make -f
+#!/usr/bin/env make --file
 
 include makefile.config
 -include makefile.config.local
@@ -17,7 +17,7 @@ debug:
 		--name=$(name)-db \
 		--tty=true \
 		$(dbrunargs) \
-		$(registry)$(namespace)/mysql:$(dbtag) \
+		$(registry)$(namespace)/mariadb:$(dbtag) \
 		$(ARGS)
 	docker run \
 		--hostname=$(name) \
@@ -45,7 +45,7 @@ run:
 		--name=$(name)-db \
 		--tty=true \
 		$(dbrunargs) \
-		$(registry)$(namespace)/mysql:$(dbtag) \
+		$(registry)$(namespace)/mariadb:$(dbtag) \
 		$(ARGS)
 	docker run \
 		--detach=true \
