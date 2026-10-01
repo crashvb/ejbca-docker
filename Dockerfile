@@ -22,7 +22,10 @@ USER root
 COPY --from=parent /sbin/entrypoint /sbin/healthcheck /sbin/
 COPY --from=parent /usr/local/lib/entrypoint.sh /usr/local/lib/
 COPY docker-* ejbca-wrapper /sbin/
-RUN docker-microdnf hostname shadow-utils unzip util-linux wget
+RUN microdnf --releasever=8.8 --setopt=tsflags=nodocs  update --assumeyes almalinux-release && \
+	rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux && \
+	microdnf --setopt=tsflags=nodocs update --assumeyes almalinux-release && \
+	docker-microdnf hostname shadow-utils unzip util-linux wget
 
 # Configure: bash profile
 RUN sed --in-place --expression="/^HISTSIZE/s/1000/9999/" --expression="/^HISTFILESIZE/s/2000/99999/" /root/.bashrc && \
