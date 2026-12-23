@@ -1,4 +1,4 @@
-FROM crashvb/base:22.04-202303080156@sha256:7b0aea85d0f02978f4171e7dab3fe453e94918b138bea4966ebf241ce82fde23 AS parent
+FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS parent
 
 FROM keyfactor/ejbca-ce:7.11.0@sha256:0224d8ba2c5d99098ae311d397c28f0078d6853033d96297c75ca460d11e4f78
 ARG org_opencontainers_image_created=undefined
