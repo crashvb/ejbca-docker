@@ -1,4 +1,4 @@
-FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS parent
+FROM crashvb/base:26.04-202612232130@sha256:25a983526ea33619cb519254963a863c2ed0123c00e072f7b9369f7e14757623 AS parent
 
 FROM keyfactor/ejbca-ce:7.11.0@sha256:0224d8ba2c5d99098ae311d397c28f0078d6853033d96297c75ca460d11e4f78
 ARG org_opencontainers_image_created=undefined
@@ -19,8 +19,8 @@ LABEL \
 USER root
 
 # Install packages, download files ...
-COPY --from=parent /sbin/entrypoint /sbin/healthcheck /sbin/
-COPY --from=parent /usr/local/lib/entrypoint.sh /usr/local/lib/
+COPY --from=parent /usr/sbin/entrypoint /usr/sbin/healthcheck /usr/sbin/
+COPY --from=parent /usr/lib/entrypoint.sh /usr/lib/
 COPY docker-* ejbca-wrapper /sbin/
 RUN microdnf --releasever=8.8 --setopt=tsflags=nodocs  update --assumeyes almalinux-release && \
 	rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux && \
@@ -47,11 +47,11 @@ RUN mkdir --parents ${EJBCA_DATA} && \
 # Configure: healthcheck
 COPY healthcheck.java /etc/healthcheck.d/java
 
-HEALTHCHECK CMD /sbin/healthcheck
+HEALTHCHECK CMD /usr/sbin/healthcheck
 
 # Configure: ejbca
 RUN useradd --gid=0 --groups=tty --home=/opt --comment="ejbca user" --uid=10001 ejbca
 COPY ejbca-renew-* /usr/local/bin/
 
-ENTRYPOINT ["/sbin/entrypoint"]
+ENTRYPOINT ["/usr/sbin/entrypoint"]
 CMD ["/sbin/ejbca-wrapper"]
